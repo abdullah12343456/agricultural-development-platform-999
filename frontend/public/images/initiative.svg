@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="520" viewBox="0 0 800 520">
+  <rect width="800" height="520" fill="#ffffff"/>
+  <rect x="60" y="80" width="680" height="360" rx="22" fill="#f0fdf4" stroke="#e6e8ee" stroke-width="6"/>
+  <circle cx="220" cy="220" r="90" fill="#bbf7d0" stroke="#166534" stroke-width="8"/>
+  <path d="M210 250 C210 220 235 190 255 170" stroke="#166534" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <path d="M255 170 C270 200 300 215 330 215" stroke="#16a34a" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <path d="M255 170 C240 200 210 215 180 215" stroke="#16a34a" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <rect x="360" y="160" width="320" height="46" rx="14" fill="#ffffff" stroke="#e6e8ee" stroke-width="6"/>
+  <rect x="360" y="230" width="260" height="34" rx="12" fill="#ffffff" stroke="#e6e8ee" stroke-width="6"/>
+  <rect x="360" y="290" width="290" height="34" rx="12" fill="#ffffff" stroke="#e6e8ee" stroke-width="6"/>
+  <rect x="360" y="350" width="200" height="34" rx="12" fill="#ffffff" stroke="#e6e8ee" stroke-width="6"/>
+  <text x="380" y="195" font-family="Arial" font-size="24" fill="#0f3d2e">مبادرة زراعية</text>
+  <text x="380" y="255" font-family="Arial" font-size="18" fill="#5b6472">تفاصيل + انضمام + تقييم</text>
+</svg>

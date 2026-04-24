@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="520" viewBox="0 0 800 520">
+  <rect width="800" height="520" fill="#ffffff"/>
+  <rect x="0" y="300" width="800" height="220" fill="#f0fdf4"/>
+  <path d="M0 520 L0 320 C120 290 210 330 320 320 C430 310 520 260 640 290 C710 308 760 310 800 300 L800 520 Z" fill="#dcfce7"/>
+  <path d="M60 520 C120 430 220 350 320 320" stroke="#16a34a" stroke-width="14" fill="none" opacity="0.45"/>
+  <path d="M150 520 C230 420 340 330 470 295" stroke="#22c55e" stroke-width="14" fill="none" opacity="0.35"/>
+  <path d="M250 520 C350 420 470 330 650 280" stroke="#4ade80" stroke-width="14" fill="none" opacity="0.3"/>
+  <circle cx="120" cy="150" r="60" fill="#bbf7d0" stroke="#166534" stroke-width="8"/>
+  <path d="M480 260 L520 210 L560 260" fill="#16a34a"/>
+  <rect x="500" y="260" width="40" height="90" fill="#166534"/>
+  <text x="80" y="245" font-family="Arial" font-size="26" fill="#0f3d2e">حقول خضراء</text>
+</svg>

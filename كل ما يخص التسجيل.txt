@@ -1,0 +1,67 @@
+🔐 تسجيل الدخول للنظام
+👨‍💻 دخول الأدمن (Admin)
+الرابط:
+http://localhost:5173/dashboard
+البريد الإلكتروني:
+admin@agri.local
+كلمة المرور:
+admin123
+
+👉 بعد الدخول هتتحول تلقائي إلى لوحة التحكم (Dashboard)
+👉 تقدر تدير المستخدمين، المبادرات، المنتجات، التعليقات… إلخ
+
+👤 دخول المستخدم العادي (User)
+الرابط:
+http://localhost:5173/login
+بيانات تجريبية:
+ahmed@example.com / password123
+menna@example.com / password123
+karim@example.com / password123
+
+👉 المستخدم يقدر:
+
+يتصفح المبادرات
+يضيف مبادرة
+يعمل تقييم وتعليقات
+يشارك في المنصة
+💡 ملاحظات
+الأدمن له صلاحيات كاملة 👑
+المستخدم العادي صلاحياته محدودة 👤
+أي تسجيل جديد من نفس إيميل الأدمن → بيبقى Admin 
+تلقائيًا
+
+
+التشغيل السريع للمشروع
+🖥️ Backend
+cd backend
+npm install
+copy .env.example .env
+npx prisma generate
+npx prisma migrate dev
+
+👉 لو ظهرلك السؤال ده:
+
+Do you want to continue? All data will be lost. (y/N)
+
+اكتب:
+
+y
+
+بعد كده كمل:
+
+npm run db:seed
+npm run dev
+🌐 Frontend
+cd frontend
+npm install
+copy .env.example .env
+npm run dev
+🔗 تشغيل الموقع
+
+افتح في المتصفح:
+
+http://localhost:5173
+⚠️ ملاحظات مهمة
+لازم تكتب y لما يسألك Prisma علشان يعمل Reset للـ Database
+لو مدخلتش y → الداتا مش هتتظبط ومش هتعرف تسجل دخول
+تأكد إن الـ Backend شغال قبل ما تسجل دخول

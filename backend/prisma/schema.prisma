@@ -1,0 +1,148 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  role         String   @default("USER")
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+
+  initiatives   Initiative[]
+  reviews       InitiativeReview[]
+  joins         InitiativeJoin[]
+  agriProducts  AgriProduct[]
+  agriReviews   AgriProductReview[]
+  refreshTokens RefreshToken[]
+
+  @@index([role])
+  @@index([isActive])
+}
+
+model Initiative {
+  id             String           @id @default(cuid())
+  title          String
+  summary        String
+  description    String
+  location       String
+  durationM      Int
+  participants   Int              @default(0)
+  status         String   @default("OPEN")
+  initiativeType String
+  sector         String
+  impact         String
+
+  ownerId        String
+  owner          User             @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+
+  createdAt      DateTime         @default(now())
+
+  reviews        InitiativeReview[]
+  joins          InitiativeJoin[]
+
+  @@index([status])
+  @@index([initiativeType])
+  @@index([sector])
+  @@index([ownerId])
+}
+
+model InitiativeJoin {
+  id           String     @id @default(cuid())
+  userId       String
+  initiativeId String
+  createdAt    DateTime   @default(now())
+
+  user         User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  initiative   Initiative @relation(fields: [initiativeId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, initiativeId])
+  @@index([initiativeId])
+  @@index([userId])
+}
+
+model InitiativeReview {
+  id           String     @id @default(cuid())
+  rating       Int
+  comment      String
+  userId       String
+  initiativeId String
+  createdAt    DateTime   @default(now())
+
+  user         User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  initiative   Initiative @relation(fields: [initiativeId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, initiativeId])
+  @@index([initiativeId])
+  @@index([userId])
+}
+
+model RefreshToken {
+  id        String   @id @default(cuid())
+  tokenHash String
+  userId    String
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime @default(now())
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  type      String
+  title     String
+  createdAt DateTime @default(now())
+
+  @@index([type])
+}
+
+model AgriProduct {
+  id                   String             @id @default(cuid())
+  name                 String
+  category             String
+  imageUrl             String
+  description          String
+  marketPrice          String
+  quantityText         String
+  annualProduction     String
+  annualTrade          String
+  annualProductionUnit String             @default("")
+  annualTradeUnit      String             @default("")
+  featured             Boolean            @default(false)
+  ownerId              String
+  owner                User               @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  createdAt            DateTime           @default(now())
+
+  reviews              AgriProductReview[]
+
+  @@index([featured])
+  @@index([category])
+  @@index([ownerId])
+}
+
+model AgriProductReview {
+  id        String      @id @default(cuid())
+  rating    Int
+  comment   String
+  userId    String
+  productId String
+  createdAt DateTime    @default(now())
+
+  user      User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product   AgriProduct @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, productId])
+  @@index([productId])
+  @@index([userId])
+}
